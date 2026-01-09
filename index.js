@@ -4,7 +4,7 @@
 // @version      2025-12-03
 // @description  try to take over the world!
 // @author       You
-// @match        https://open.spotify.com/playlist/3sBekPF41df9Dzqur4ZaaW?si=419b5ef212c44a54&nd=1&dlsi=6ee6ff004b4c46ba
+// @match        https://open.spotify.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=spotify.com
 // @grant        none
 // ==/UserScript==
@@ -13,7 +13,7 @@
     'use strict';
 
     function gatherButtons() {
-        return Array.from(document.querySelectorAll("[aria-label='Add to Liked Songs']"))
+        return Array.from(document.querySelectorAll("[aria-label='Add to Liked Songs']:not([data-testid='recommended-track'] [aria-label='Add to Liked Songs'])"))
     }
     function sleep (time) {
         return new Promise((resolve) => setTimeout(resolve, time));
@@ -64,7 +64,7 @@
 
             })
             sleep(75).then(scrollDownSongs)
-            sleep(500).then(likeCurrentSongs)
+            sleep(750).then(likeCurrentSongs)
         }
         catch(exc)
         {
